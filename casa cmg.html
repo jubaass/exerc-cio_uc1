@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido de Casamento</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        #pergunta {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        #botoes {
+            display: flex;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .botao {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #sim {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        #nao {
+            background-color: #f44336;
+            color: white;
+            transition: all 0.4s ease-out;
+        }
+
+        #resposta {
+            margin-top: 2rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2196F3;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #resposta img {
+            width: 100px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="pergunta">Quer casar comigo?</h1>
+
+    <div id="botoes">
+        <button id="sim" class="botao">Sim</button>
+        <button id="nao" class="botao">Não</button>
+    </div>
+
+    <div id="resposta">
+        <p id="mensagem"></p>
+        <img id="anel" src="https://em-content.zobj.net/source/microsoft-teams/363/ring_1f48d.png" alt="Anel de Casamento" style="width: 80px; display: none;">
+    </div>
+
+    <script>
+        const simBtn = document.getElementById('sim');
+        const naoBtn = document.getElementById('nao');
+        const pergunta = document.getElementById('pergunta');
+        const botoes = document.getElementById('botoes');
+        const respostaDiv = document.getElementById('resposta');
+        const mensagemResposta = document.getElementById('mensagem');
+        const anelImg = document.getElementById('anel');
+
+        simBtn.addEventListener('click', () => {
+            pergunta.style.display = 'none';
+            botoes.style.display = 'none';
+            respostaDiv.style.display = 'flex';
+            mensagemResposta.textContent = 'Parabéns, resposta correta! 🎉💍';
+            anelImg.style.display = 'block';
+        });
+
+        naoBtn.addEventListener('mouseover', () => {
+            const maxX = window.innerWidth - naoBtn.clientWidth;
+            const maxY = window.innerHeight - naoBtn.clientHeight;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            naoBtn.style.position = 'absolute';
+            naoBtn.style.left = `${randomX}px`;
+            naoBtn.style.top = `${randomY}px`;
+        });
+
+        naoBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+        });
+    </script>
+
+</body>
+</html>

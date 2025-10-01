@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>slay queen</title>
+</head>
+<body>
+    <script>
+        let quantTotal = 0;
+        let acima18 = 0;
+        let soma = 0;
+        while (true) {
+            let idade = parseInt(prompt("informe a idade abaixo:"));
+
+            quantTotal = quantTotal + 1;
+            soma = soma + idade
+            media = soma / quantTotal;
+
+            if (idade >= 18) {
+                acima18 = acima18 + 1;
+            }
+            let r = prompt("deseja continuar? (sim ou não)");
+            if (r.substring(0,1).toLowerCase() == "n"){
+                break;
+            }
+        }
+        alert("quantidade de pessoas informadas: " + quantTotal + "\nquantidade de pessoas maiores de 18 anos: " + acima18 + "\nmédia do total das idades: " + media)
+    </script>
+</body>
+</html>

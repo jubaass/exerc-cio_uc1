@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógio Fofo</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* Rosa muito claro */
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .relogio {
+            background-color: #f8bbd0; /* Rosa mais claro */
+            padding: 30px 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 3px solid #e91e63; /* Borda rosa escura */
+            text-align: center;
+            color: #880e4f; /* Rosa escuro para o texto */
+        }
+
+        .hora {
+            font-size: 4em; /* Tamanho grande para a hora */
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5); /* Sombra para o texto */
+        }
+
+        .data {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        /* Animação sutil para o relógio */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .relogio {
+            animation: pulse 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="relogio">
+        <div class="hora" id="relogio"></div>
+        <div class="data" id="data"></div>
+    </div>
+
+    <script>
+        function atualizarRelogio() {
+            const agora = new Date();
+            
+            // Obtém e formata a hora (HH:MM:SS)
+            const horas = String(agora.getHours()).padStart(2, '0');
+            const minutos = String(agora.getMinutes()).padStart(2, '0');
+            const segundos = String(agora.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('relogio').textContent = `${horas}:${minutos}:${segundos}`;
+
+            // Obtém e formata a data (Dia da Semana, Dia/Mês/Ano)
+            const opcoesData = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dataFormatada = agora.toLocaleDateString('pt-BR', opcoesData);
+            document.getElementById('data').textContent = dataFormatada;
+        }
+
+        // Atualiza a cada 1000 milissegundos (1 segundo)
+        setInterval(atualizarRelogio, 1000);
+        
+        // Chama a função uma vez imediatamente para evitar um atraso no início
+        atualizarRelogio();
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let codigo = parseInt(prompt("informe o codigo do produto:"))
+        let quantidade = parseInt(prompt("informe a quantidade do produto:"))
+        let resultado = 0;
+
+        if (codigo == 10) {
+           resultado = 40 * quantidade;
+           
+        } else if (codigo == 11) {
+            resultado = 150 * quantidade;
+          
+        } else if (codigo == 12) {
+            resultado = 15 * quantidade;
+         
+        } else if (codigo == 13) {
+            resultado = 35 * quantidade;
+
+        } else if (codigo == 14) {
+            resultado = 20 * quantidade;
+
+        } else {
+            alert("codigo invalido")
+        }
+        alert("o valor será de: " + resultado.toFixed(2).replace(".",","))
+    </script>
+</body>
+</html>

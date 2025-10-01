@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let n1 = 0;
+        let n2 = 0;
+        function coletar() {
+            n1 = lernumero("n1");
+            n2 = lernumero("n2");
+        }
+        function lernumero(campo) {
+            let valor = document.getElementById(campo).value;
+            let numero = valor.replace('.', '');
+            numero = valor.replace(',', '.');
+
+            return parseFloat(numero);
+        }
+        function somar() {
+            coletar();
+            let soma = n1 + n2;
+            saida(soma);
+            
+        }
+        function subtrair() {
+            coletar();
+            let subtração = n1 - n2;
+            saida(subtração);
+        }
+        function multiplicar() {
+            coletar();
+            let multi = n1 * n2;  
+            saida(multi);   
+        }
+        function dividir() {
+            coletar();
+            let divis = n1 / n2
+            saida(divis);
+        }
+
+        function saida(valor) {
+            let saida = "o resultado é: " + valor;
+            let result = document.getElementById("resultado")
+
+            result.innerHTML = saida;
+        }
+
+        
+    </script>
+</head>
+<body>
+    <form>
+        <label> primeiro valor: </label>
+        <input type="number" name="n1" id="n1" 
+        placeholder="ex: 1, 2..." />
+        <label> segundo valor: </label>
+        <input type="number" name="n2" id="n2" />
+        <input type="button" value="somar" 
+            onclick="somar()"/>
+        <input type="button" value="subtrair"
+            onclick="subtrair()"/>
+        <input type="button" value="multiplicar"
+            onclick="multiplicar()"/>
+        <input type="button" value="dividir"
+            onclick="dividir()"/>
+
+        <div id="resultado">
+
+        </div>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function processar() {
+            let primeiranota = document.getElementById("nota1").value;
+
+            let segundanota = document.getElementById("nota2").value;
+
+            let terceiranota = document.getElementById("nota3").value;
+
+            let quartanota = document.getElementById("nota4").value;
+
+
+            let calculo = (parseFloat(primeiranota) + parseFloat(segundanota) + parseFloat(terceiranota) + parseFloat(quartanota)) / 4;
+            let media = "<p>você está " + definirMedia(calculo) + "</p>"
+            let saida = "<p>sua média é de: " + calculo + "</p>" + media
+
+            let result = document.getElementById("resultado")
+
+            result.innerHTML = saida;
+
+        }
+
+        function definirMedia(calculo) {
+            let retorno = "";
+            if (calculo < 7) {
+                retorno = "reprovado :("
+            } else if (calculo >= 7 ) {
+                retorno = "aprovado! :D"
+            }
+            return retorno
+        }
+    </script>
+</head>
+<body>
+    <form>
+
+        <input type="number" id="nota1"
+            placeholder="primeira nota" />
+        
+        <input type="number" id="nota2"
+            placeholder="segunda nota" />
+
+        <input type="number" id="nota3"
+            placeholder="terceira nota" />
+
+        <input type="number" id="nota4"
+            placeholder="quarta nota" />
+
+        <input type="button" value="calcular"
+        onclick="processar()" />
+
+            <div id="resultado">
+
+            </div>
+    </form>
+</body>
+</html>

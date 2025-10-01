@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Média</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        input[type="button"] {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        input[type="button"]:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        #resultado {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            border-left: 5px solid #007bff;
+            text-align: center;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        #resultado p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .aprovado {
+            color: #28a745; /* green */
+            font-weight: bold;
+        }
+
+        .reprovado {
+            color: #dc3545; /* red */
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function processar() {
+            let primeiranota = document.getElementById("nota1").value;
+            let segundanota = document.getElementById("nota2").value;
+            let terceiranota = document.getElementById("nota3").value;
+            let quartanota = document.getElementById("nota4").value;
+
+            // Check if all fields are filled
+            if (!primeiranota || !segundanota || !terceiranota || !quartanota) {
+                document.getElementById("resultado").innerHTML = "<p style='color: #dc3545;'>Por favor, preencha todas as notas.</p>";
+                return;
+            }
+
+            let calculo = (parseFloat(primeiranota) + parseFloat(segundanota) + parseFloat(terceiranota) + parseFloat(quartanota)) / 4;
+            
+            let status = definirMedia(calculo);
+            
+            let saida = `<p>Sua média é de: <strong>${calculo.toFixed(2)}</strong></p>`;
+            saida += `<p>Você está <span class="${status.classe}">${status.texto}</span></p>`;
+
+            document.getElementById("resultado").innerHTML = saida;
+        }
+
+        function definirMedia(calculo) {
+            if (calculo >= 7) {
+                return { texto: "aprovado! 🎉", classe: "aprovado" };
+            } else {
+                return { texto: "reprovado 😥", classe: "reprovado" };
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Média</h1>
+        <form onsubmit="return false;">
+            <div class="form-group">
+                <label for="nota1">Primeira Nota:</label>
+                <input type="number" id="nota1" placeholder="Ex: 8.5" min="0" max="10" step="0.1" required />
+            </div>
+            <div class="form-group">
+                <label for="nota2">Segunda Nota:</label>
+                <input type="number" id="nota2" placeholder="Ex: 7.0" min="0" max="10" step="0.1" required />
+            </div>
+            <div class="form-group">
+                <label for="nota3">Terceira Nota:</label>
+                <input type="number" id="nota3" placeholder="Ex: 6.5" min="0" max="10" step="0.1" required />
+            </div>
+            <div class="form-group">
+                <label for="nota4">Quarta Nota:</label>
+                <input type="number" id="nota4" placeholder="Ex: 9.0" min="0" max="10" step="0.1" required />
+            </div>
+            
+            <input type="button" value="Calcular" onclick="processar()" />
+        </form>
+        <div id="resultado">
+        </div>
+    </div>
+</body>
+</html>

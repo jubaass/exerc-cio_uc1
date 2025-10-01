@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        let vetor = [];
+
+        function gravar() {
+            let pegarnumero = parseFloat(document.getElementById("numero").value);
+
+            vetor.push(pegarnumero);
+
+            let result = document.getElementById("resultado");
+
+            result.innerHTML = somar();
+
+            document.getElementById("numero").value = "";
+
+
+        }
+        
+        function somar() {
+            let retorno = 0;
+            for (let i=0; i < vetor.length; i = i + 1) {
+                retorno = retorno + parseFloat(vetor[i]);
+            }
+            return retorno;
+        }
+        function media() {
+            let retorno = 0;
+            for (let i=0; i < vetor.length; i = i + 1) {
+                retorno = retorno + parseFloat(vetor[i]) 
+            }
+            alert(retorno/vetor.length)
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <input type="number" name="numero" id="numero"
+            placeholder="insira numero" />
+        <input type="button" value="gravar"
+            onclick="gravar()">
+        <input type="button" value="média"
+            onclick="media()">
+
+        <div id="resultado"></div>
+    </form>
+</body>
+</html>

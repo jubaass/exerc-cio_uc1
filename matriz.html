@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let vetor = []
+        vetor.push("renato");
+        vetor.push(40)
+        vetor.push(3.30)
+        vetor.push(new Date())
+
+        for (let x=0; x < vetor.length; x = x + 1) {
+            document.write(vetor[x] + "</br>")
+        }
+        let matriz = [];
+        matriz.push(['luis', ' luis@gmail', ' 121212'])
+        matriz.push(['renato', ' renato@gmail', ' 1212'])
+        document.write("elementos da matriz </br>")
+
+        for (let x=0; x < matriz.length; x = x + 1) {
+            document.write(matriz[x] + "</br>")
+            for (let y=0; y < matriz[x].length; y = y + 1) {
+                document.write(matriz[x][y] + " - ")
+            }
+        }
+    </script>
+</head>
+<body>
+    <form>
+
+    </form>
+</body>
+</html>
